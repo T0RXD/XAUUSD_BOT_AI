@@ -1,4 +1,5 @@
 import streamlit as st
+import streamlit.components.v1 as components
 from datetime import datetime
 from XAUSD_AI import XAUUSDTradingBot
 import time
@@ -22,6 +23,16 @@ def format_signal(signal_content):
     if isinstance(signal_content, str):
         return signal_content
     return signal_content.content if hasattr(signal_content, 'content') else str(signal_content)
+
+def inject_vercel_analytics():
+    """Inject Vercel Web Analytics script into the app"""
+    analytics_script = """
+        <script>
+            window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        </script>
+        <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+    """
+    components.html(analytics_script, height=0, width=0)
 
 def main():
     # Custom CSS
@@ -116,6 +127,9 @@ def main():
                 
     except Exception as e:
         st.error(f"Error: {str(e)}")
+    
+    # Inject Vercel Web Analytics
+    inject_vercel_analytics()
 
 if __name__ == "__main__":
     main()
